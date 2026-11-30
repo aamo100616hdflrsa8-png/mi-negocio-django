@@ -4,21 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Sistema de Gestión{% endblock %}</title>
+    <title>{% block title %}Mi Tienda{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
     <header class="site-header">
         <nav class="nav-container">
-            <a href="{% url 'inicio' %}" class="logo">Mi Tienda</a>
-<div class="nav-links">
-    {% if user.is_authenticated %}
-        <a href="{% url 'inicio' %}">Inicio</a>
+            <a href="/" class="logo">Mi Tienda</a>
 
             <div class="nav-links">
                 {% if user.is_authenticated %}
-                    <!-- Adapta estos enlaces a las URLs de tus modelos -->
-                    <a href="{% url 'Inicio' %}">Inicio</a>
+                    <a href="/">Inicio</a>
                     <span class="user-badge">👤 {{ user.username }}</span>
                     <form action="{% url 'logout' %}" method="post" style="display:inline;">
                         {% csrf_token %}
@@ -32,7 +28,6 @@
     </header>
 
     <main class="container">
-        <!-- Mejora UX: Feedback visual con mensajes de Django -->
         {% if messages %}
             <ul class="messages">
                 {% for message in messages %}
@@ -45,7 +40,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>© {% now "Y" %} — Desarrollado con Django & Render</p>
+        <p>© {% now "Y" %} — Mi Tienda</p>
     </footer>
 </body>
 </html>
