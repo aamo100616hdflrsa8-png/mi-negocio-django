@@ -10,11 +10,15 @@
 <body>
     <header class="site-header">
         <nav class="nav-container">
-            <a href="{% url 'home' %}" class="logo">MiProyecto</a>
+            <a href="{% url 'inicio' %}" class="logo">Mi Tienda</a>
+<div class="nav-links">
+    {% if user.is_authenticated %}
+        <a href="{% url 'inicio' %}">Inicio</a>
+
             <div class="nav-links">
                 {% if user.is_authenticated %}
                     <!-- Adapta estos enlaces a las URLs de tus modelos -->
-                    <a href="{% url 'home' %}">Inicio</a>
+                    <a href="{% url 'Inicio' %}">Inicio</a>
                     <span class="user-badge">👤 {{ user.username }}</span>
                     <form action="{% url 'logout' %}" method="post" style="display:inline;">
                         {% csrf_token %}
