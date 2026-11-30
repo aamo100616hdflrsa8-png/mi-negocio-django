@@ -4,17 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Mi Tienda{% endblock %}</title>
+    <title>{% block title %}Mi Negocio{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 </head>
 <body>
     <header class="site-header">
         <nav class="nav-container">
-            <a href="/" class="logo">Mi Tienda</a>
+            <a href="{% url 'inicio' %}" class="logo">Mi Negocio</a>
 
             <div class="nav-links">
                 {% if user.is_authenticated %}
-                    <a href="/">Inicio</a>
+                    <a href="{% url 'inicio' %}" class="{% if request.resolver_match.url_name == 'inicio' %}active{% endif %}">Inicio</a>
+                    <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+                    <a href="{% url 'lista_categorias' %}" class="{% if 'categoria' in request.resolver_match.url_name %}active{% endif %}">Categorías</a>
+                    <a href="{% url 'lista_clientes' %}" class="{% if 'cliente' in request.resolver_match.url_name %}active{% endif %}">Clientes</a>
+                    <a href="{% url 'lista_productos' %}" class="{% if 'producto' in request.resolver_match.url_name %}active{% endif %}">Productos</a>
                     <span class="user-badge">👤 {{ user.username }}</span>
                     <form action="{% url 'logout' %}" method="post" style="display:inline;">
                         {% csrf_token %}
@@ -28,6 +32,7 @@
     </header>
 
     <main class="container">
+        <!-- Mejora UX: Feedback visual tras acciones (mensajes de Django) -->
         {% if messages %}
             <ul class="messages">
                 {% for message in messages %}
@@ -40,7 +45,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>© {% now "Y" %} — Mi Tienda</p>
+        <p>© {% now "Y" %} — Mi Negocio | Gestión Comercial</p>
     </footer>
 </body>
 </html>
