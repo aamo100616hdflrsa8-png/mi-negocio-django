@@ -1,30 +1,24 @@
-<!DOCTYPE html>
 {% extends 'base.html' %}
 
 {% block title %}Catálogo de Productos — Óptica{% endblock %}
 
 {% block content %}
-  <!-- Breadcrumbs (Mejora UX 1) -->
   <nav class="no-print" style="margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted);">
     <a href="{% url 'inicio' %}" style="color: var(--primary); text-decoration: none;">Inicio</a> / <strong>Productos</strong>
   </nav>
 
-  <!-- Encabezado con el BOTÓN DE IMPRIMIR -->
   <div class="page-header">
     <h1>Catálogo de Productos Ópticos</h1>
     <div class="actions no-print">
       {% if user.is_authenticated %}
         <a href="{% url 'crear_producto' %}" class="btn btn-primary">+ Nuevo Producto</a>
       {% endif %}
-      
-      <!-- BOTÓN DE IMPRIMIR -->
       <button type="button" class="btn btn-secondary" onclick="window.print()">
         🖨 Imprimir Catálogo
       </button>
     </div>
   </div>
 
-  <!-- Encabezado exclusivo para la hoja impresa / PDF -->
   <div class="print-only">
     <h2>Óptica Visión Clara — Catálogo de Productos</h2>
     <p>Fecha de emisión: {% now "d/m/Y H:i" %}</p>
@@ -36,7 +30,6 @@
       <thead>
         <tr>
           <th>Producto</th>
-          <th>Categoría</th>
           <th>Precio</th>
           <th>Stock</th>
           <th>Estado</th>
@@ -48,8 +41,7 @@
       <tbody>
         {% for producto in productos %}
           <tr>
-            <td><strong>{{ producto.nombre }}</strong></td>
-            <td>{{ producto.categoria }}</td>
+            <td><strong>{{ producto }}</strong></td>
             <td>${{ producto.precio }}</td>
             <td>{{ producto.stock }} uds.</td>
             <td>
@@ -70,7 +62,7 @@
           </tr>
         {% empty %}
           <tr>
-            <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+            <td colspan="5" style="text-align: center; padding: 2rem; color: var(--text-muted);">
               No hay productos registrados en el catálogo.
             </td>
           </tr>
