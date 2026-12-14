@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar Sesión — Óptica{% endblock %}
+
+{% block content %}
+<div class="card">
+  <h1 style="text-align: center;">Iniciar Sesión</h1>
+  <p style="text-align: center; color: var(--text-muted); margin-bottom: 1.5rem;">
+    Accede al sistema de gestión de la óptica
+  </p>
+
+  {% if form.errors %}
+    <div class="message error">
+      Usuario o contraseña incorrectos. Inténtalo de nuevo.
+    </div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group">
+      <label for="id_username">Usuario</label>
+      <input type="text" name="username" id="id_username" required autofocus>
+    </div>
+    <div class="form-group">
+      <label for="id_password">Contraseña</label>
+      <input type="password" name="password" id="id_password" required>
+    </div>
+    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+      Entrar al Sistema
+    </button>
+  </form>
+</div>
+{% endblock %}
